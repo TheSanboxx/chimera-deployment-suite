@@ -1,0 +1,6 @@
+*.log
+*.tmp
+chimera_diagnostico_*.txt
+chimera_backup_*.ini
+.env
+*.token
