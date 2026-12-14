@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>ChimeraSuite</RootNamespace>
+    <AssemblyName>ChimeraDeploymentSuite</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>6.0.0</Version>
+    <AssemblyTitle>Chimera Deployment Suite</AssemblyTitle>
+    <Product>Chimera Deployment Suite for Halo: Combat Evolved</Product>
+    <Company>SanboxYT (TheSanboxx)</Company>
+    <Description>1-Click GUI Installer, Auto-Updater &amp; UNSC Diagnostics Suite for Chimera (Halo CE)</Description>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+</Project>
