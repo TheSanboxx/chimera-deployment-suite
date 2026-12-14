@@ -1,0 +1,686 @@
+<Window x:Class="ChimeraSuite.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Halo: Combat Evolved — Chimera Deployment Suite"
+        Width="900" Height="740"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <Style TargetType="ToolTip">
+            <Setter Property="Background" Value="#0A1628"/>
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="BorderBrush" Value="#38BDF8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="MaxWidth" Value="340"/>
+            <Setter Property="HasDropShadow" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToolTip">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <TextBlock Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                                       FontSize="{TemplateBinding FontSize}" TextWrapping="Wrap" MaxWidth="320"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryBtn" TargetType="Button">
+            <Setter Property="Foreground" Value="#041019"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#38BDF8" Offset="0"/>
+                                    <GradientStop Color="#2DD4BF" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="Opacity" Value="0.90"/></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="bd" Property="Opacity" Value="0.78"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="bd" Property="Opacity" Value="0.40"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="LaunchBtn" TargetType="Button">
+            <Setter Property="Foreground" Value="#03140D"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#34D399" Offset="0"/>
+                                    <GradientStop Color="#10B981" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="Opacity" Value="0.90"/></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="bd" Property="Opacity" Value="0.78"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="bd" Property="Opacity" Value="0.40"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryBtn" TargetType="Button">
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="8" Background="#122136" BorderBrush="#264269" BorderThickness="1" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#1B3252"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#38BDF8"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="bd" Property="Background" Value="#0D192B"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="bd" Property="Opacity" Value="0.40"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DangerBtn" TargetType="Button">
+            <Setter Property="Foreground" Value="#FCA5A5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="8" Background="#24131B" BorderBrush="#5C2434" BorderThickness="1" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#3B1826"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#F87171"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="bd" Property="Opacity" Value="0.40"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="TabBtn" TargetType="Button">
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="7" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" Padding="14,7">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#13243B"/>
+                                <Setter Property="Foreground" Value="#E2E8F0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="LangCardBtn" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="14" Background="#0E1C33" BorderBrush="#24436B" BorderThickness="1.5" Padding="24,22">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#14294A"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#38BDF8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="WinCtrlBtn" TargetType="Button">
+            <Setter Property="Width" Value="34"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="6" Background="Transparent">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#1E293B"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModernInput" TargetType="TextBox">
+            <Setter Property="Background" Value="#070E1B"/>
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="BorderBrush" Value="#233856"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#CBD5E1"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style TargetType="RadioButton">
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
+
+    <Border Margin="12" CornerRadius="16" BorderBrush="#28507D" BorderThickness="1.3">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="24" ShadowDepth="4" Opacity="0.72" Color="#000000"/>
+        </Border.Effect>
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0.4,1">
+                <GradientStop Color="#0A1426" Offset="0"/>
+                <GradientStop Color="#060B16" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.Background>
+
+        <Grid>
+            <!-- ==================== VISTA PRINCIPAL ==================== -->
+            <Grid x:Name="MainView">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="92"/>
+                    <RowDefinition Height="44"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="128"/>
+                    <RowDefinition Height="64"/>
+                </Grid.RowDefinitions>
+
+                <!-- HEADER CON LOGO HALO CE + LEMA -->
+                <Border x:Name="TitleBar" Grid.Row="0" CornerRadius="15,15,0,0" BorderBrush="#1C3758" BorderThickness="0,0,0,1">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#0D1D36" Offset="0"/>
+                            <GradientStop Color="#0A1527" Offset="0.58"/>
+                            <GradientStop Color="#0D263C" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Grid Margin="20,0,14,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="64"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Emblema Anillo Halo Forerunner -->
+                        <Canvas Grid.Column="0" Width="52" Height="52" VerticalAlignment="Center" HorizontalAlignment="Left">
+                            <Ellipse Width="48" Height="48" Canvas.Left="2" Canvas.Top="2" Stroke="#38BDF8" StrokeThickness="2.4" Opacity="0.95"/>
+                            <Ellipse Width="34" Height="34" Canvas.Left="9" Canvas.Top="9" Stroke="#2DD4BF" StrokeThickness="1.4" StrokeDashArray="5 2"/>
+                            <Path Data="M 14,26 A 12,12 0 1 1 38,26" Stroke="#7DD3FC" StrokeThickness="2" Opacity="0.85"/>
+                            <Polygon Points="26,12 36,26 26,40 16,26" Fill="#38BDF8" Opacity="0.18" Stroke="#7DD3FC" StrokeThickness="1.2"/>
+                            <Ellipse Width="7" Height="7" Canvas.Left="22.5" Canvas.Top="22.5" Fill="#38BDF8"/>
+                        </Canvas>
+
+                        <!-- Logo tipografico Halo: Combat Evolved + Lema -->
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="H A L O" Foreground="#F8FAFC" FontSize="22" FontWeight="Bold" FontFamily="Bahnschrift SemiCondensed">
+                                    <TextBlock.Effect>
+                                        <DropShadowEffect Color="#38BDF8" BlurRadius="10" ShadowDepth="0" Opacity="0.55"/>
+                                    </TextBlock.Effect>
+                                </TextBlock>
+                                <TextBlock Text="COMBAT EVOLVED" Foreground="#38BDF8" FontSize="11.5" FontWeight="Bold" VerticalAlignment="Bottom" Margin="8,0,0,4"/>
+                                <Border Background="#112A42" BorderBrush="#2B6290" BorderThickness="1" CornerRadius="5" Padding="7,2" Margin="12,0,0,2" VerticalAlignment="Center">
+                                    <TextBlock Text="CHIMERA SUITE • ADMIN" Foreground="#7DD3FC" FontSize="9.5" FontWeight="Bold"/>
+                                </Border>
+                            </StackPanel>
+                            <TextBlock x:Name="TxtMotto" Text="La actualización de Halo que nunca llegó" Foreground="#CBD5E1" FontSize="12" FontStyle="Italic" Margin="0,2,0,0"/>
+                        </StackPanel>
+
+                        <!-- Switch idioma + Botones ventana -->
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Top" Margin="0,12,0,0">
+                            <Button x:Name="BtnSwitchLang" Content="ES / EN" Style="{StaticResource SecondaryBtn}" Height="28" Padding="10,0" Margin="0,0,8,0" FontSize="11"/>
+                            <Button x:Name="BtnMin" Content="—" Style="{StaticResource WinCtrlBtn}" Margin="0,0,4,0"/>
+                            <Button x:Name="BtnClose" Content="✕" Style="{StaticResource WinCtrlBtn}"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- BARRA DE PESTAÑAS + BADGES DE ESTADO -->
+                <Border Grid.Row="1" Background="#0A1323" BorderBrush="#182C47" BorderThickness="0,0,0,1" Padding="20,0">
+                    <Grid>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button x:Name="BtnTabDeploy" Content="DESPLIEGUE" Style="{StaticResource TabBtn}" Margin="0,0,4,0"/>
+                            <Button x:Name="BtnTabConfig" Content="AJUSTES PRO" Style="{StaticResource TabBtn}" Margin="0,0,4,0"/>
+                            <Button x:Name="BtnTabCmds"   Content="COMANDOS" Style="{StaticResource TabBtn}" Margin="0,0,4,0"/>
+                            <Button x:Name="BtnTabTools"  Content="DIAGNÓSTICO" Style="{StaticResource TabBtn}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Border x:Name="BadgeHalo" Background="#0D2B23" BorderBrush="#10B981" BorderThickness="1" CornerRadius="10" Padding="9,2" Margin="0,0,6,0">
+                                <TextBlock x:Name="TxtBadgeHalo" Text="Detectando..." Foreground="#34D399" FontSize="10.5" FontWeight="SemiBold"/>
+                            </Border>
+                            <Border x:Name="BadgeChimera" Background="#0F2740" BorderBrush="#38BDF8" BorderThickness="1" CornerRadius="10" Padding="9,2" Margin="0,0,6,0">
+                                <TextBlock x:Name="TxtBadgeChimera" Text="Chimera: ..." Foreground="#7DD3FC" FontSize="10.5" FontWeight="SemiBold"/>
+                            </Border>
+                            <Border x:Name="BadgeLAA" Background="#1E293B" BorderBrush="#475569" BorderThickness="1" CornerRadius="10" Padding="8,2">
+                                <TextBlock x:Name="TxtBadgeLAA" Text="LAA: ?" Foreground="#CBD5E1" FontSize="10.5" FontWeight="SemiBold"/>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- CONTENIDO DE PESTAÑAS -->
+                <Grid Grid.Row="2" Margin="20,14,20,8">
+
+                    <!-- ========== TAB 1: DESPLIEGUE ========== -->
+                    <StackPanel x:Name="PanelDeploy" Visibility="Visible">
+                        <Border Background="#0E1A2E" BorderBrush="#1E3454" BorderThickness="1" CornerRadius="10" Padding="15,12" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock x:Name="LblSecHalo" Text="01 // INSTALACIÓN DE HALO DETECTADA" Foreground="#38BDF8" FontSize="11" FontWeight="Bold" Margin="0,0,0,8"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="TxtHaloDir" Grid.Column="0" Style="{StaticResource ModernInput}" IsReadOnly="True" Height="32"/>
+                                    <Button x:Name="BtnAutoFind"   Grid.Column="1" Content="Auto-buscar" Style="{StaticResource SecondaryBtn}" Margin="6,0,0,0" Height="32" Padding="12,0"/>
+                                    <Button x:Name="BtnBrowseHalo" Grid.Column="2" Content="Cambiar carpeta..." Style="{StaticResource SecondaryBtn}" Margin="6,0,0,0" Height="32" Padding="12,0"/>
+                                </Grid>
+                                <TextBlock x:Name="TxtHaloDetail" Text="Analizando..." Foreground="#94A3B8" FontSize="11.5" Margin="2,7,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#0E1A2E" BorderBrush="#1E3454" BorderThickness="1" CornerRadius="10" Padding="15,12" Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock x:Name="LblSecSource" Text="02 // ORIGEN DE CHIMERA (NUBE O RUTA LOCAL)" Foreground="#38BDF8" FontSize="11" FontWeight="Bold" Margin="0,0,0,8"/>
+                                <RadioButton x:Name="RbCloud" Content="Nube — Descargar y actualizar desde GitHub oficial (SnowyMouse/chimera)" IsChecked="True" Margin="0,0,0,7"/>
+                                <RadioButton x:Name="RbLocal" Content="Local / Offline — Instalar desde carpeta o paquete (.7z / .zip):" Margin="0,0,0,7"/>
+                                <Grid Margin="20,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="TxtLocalPath" Grid.Column="0" Style="{StaticResource ModernInput}" Height="32"/>
+                                    <Button x:Name="BtnPickFolder" Grid.Column="1" Content="Carpeta..." Style="{StaticResource SecondaryBtn}" Margin="6,0,0,0" Height="32" Padding="12,0"/>
+                                    <Button x:Name="BtnPickFile"   Grid.Column="2" Content="Archivo .7z/.zip" Style="{StaticResource SecondaryBtn}" Margin="6,0,0,0" Height="32" Padding="12,0"/>
+                                </Grid>
+                                <CheckBox x:Name="ChkKeepIni" Content="Al actualizar, conservar mis ajustes previos de chimera.ini" IsChecked="True"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.6*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="0.85*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button x:Name="BtnInstall"   Grid.Column="0" Content="INSTALAR / ACTUALIZAR CHIMERA" Style="{StaticResource PrimaryBtn}" Height="42" Padding="14,0" Margin="0,0,8,0"/>
+                            <Button x:Name="BtnCheckUpd"  Grid.Column="1" Content="Buscar actualización" Style="{StaticResource SecondaryBtn}" Height="42" Padding="10,0" Margin="0,0,8,0"/>
+                            <Button x:Name="BtnChangelog" Grid.Column="2" Content="Ver novedades" Style="{StaticResource SecondaryBtn}" Height="42" Padding="10,0" Margin="0,0,8,0"/>
+                            <Button x:Name="BtnUninstall" Grid.Column="3" Content="Desinstalar" Style="{StaticResource DangerBtn}" Height="42" Padding="10,0"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- ========== TAB 2: AJUSTES PRO (CHIMERA.INI) ========== -->
+                    <ScrollViewer x:Name="PanelConfig" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <Border Background="#0E1A2E" BorderBrush="#1E3454" BorderThickness="1" CornerRadius="10" Padding="14,8" Margin="0,0,0,8">
+                                <StackPanel>
+                                    <TextBlock x:Name="LblSecConfigFont" Text="IDIOMA Y FUENTE CALIBRADA (CHIMERA.INI)" Foreground="#38BDF8" FontSize="11" FontWeight="Bold" Margin="0,0,0,2"/>
+                                    <TextBlock x:Name="TxtFontDesc" Text="Español activo: Bahnschrift SemiCondensed Bold (19/19/15/11) + chimera_language es" Foreground="#34D399" FontSize="11.5"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="#0E1A2E" BorderBrush="#1E3454" BorderThickness="1" CornerRadius="10" Padding="14,10" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock x:Name="LblSecConfigVideo" Text="VIDEO, RENDIMIENTO Y JUGABILIDAD" Foreground="#38BDF8" FontSize="11" FontWeight="Bold" Margin="0,0,0,8"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <CheckBox x:Name="ChkConsole"   Content="Activar consola de desarrollador (console=1)" IsChecked="True" Margin="0,0,0,5"/>
+                                            <CheckBox x:Name="ChkOptimal"   Content="Ajustes óptimos de Chimera (optimal_defaults=1)" IsChecked="True" Margin="0,0,0,5"/>
+                                            <CheckBox x:Name="ChkBgPlay"    Content="Seguir ejecutando en segundo plano" IsChecked="True" Margin="0,0,0,5"/>
+                                            <CheckBox x:Name="ChkSkipIntro" Content="Saltar videos de introducción al abrir Halo" IsChecked="True" Margin="0,0,0,5"/>
+                                            <CheckBox x:Name="ChkAutoQuery" Content="Cargar lista de servidores automáticamente" IsChecked="True" Margin="0,0,0,5"/>
+                                            <CheckBox x:Name="ChkMapCompat" Content="Lista de compatibilidad de mapas clásicos" IsChecked="True" Margin="0,0,0,5"/>
+                                            <CheckBox x:Name="ChkMenuMusic" Content="Silenciar música del menú principal" IsChecked="False" Margin="0,0,0,5"/>
+                                            <CheckBox x:Name="ChkMultiInst" Content="Permitir múltiples ventanas de Halo" IsChecked="False"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="14,0,0,0">
+                                            <CheckBox x:Name="ChkVsync"      Content="Activar VSync" IsChecked="False" Margin="0,0,0,5"/>
+                                            <CheckBox x:Name="ChkWindowed"   Content="Modo Ventana (windowed=1)" IsChecked="False" Margin="0,0,0,5"/>
+                                            <CheckBox x:Name="ChkBorderless" Content="Pantalla completa sin bordes (borderless=1)" IsChecked="False" Margin="0,0,0,5"/>
+                                            <CheckBox x:Name="ChkLua"        Content="Permitir scripts Lua embebidos en mapas" IsChecked="False" Margin="0,0,0,5"/>
+                                            <CheckBox x:Name="ChkRamBuf"     Content="Cargar mapas en RAM (requiere parche LAA)" IsChecked="False" Margin="0,0,0,5"/>
+                                            <CheckBox x:Name="ChkMemBench"   Content="Mostrar benchmark al cargar mapas" IsChecked="False" Margin="0,0,0,5"/>
+                                            <CheckBox x:Name="ChkHotkeys"    Content="Activar teclas rápidas (F5, Alt+1..9)" IsChecked="False" Margin="0,0,0,6"/>
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock x:Name="LblAf" Text="Filtrado Anisotrópico:" Foreground="#CBD5E1" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                                <ComboBox x:Name="CmbAf" Width="64" Height="24" Foreground="#0F172A" FontWeight="SemiBold" VerticalContentAlignment="Center" Margin="0,0,10,0">
+                                                    <ComboBoxItem Content="16x" IsSelected="True"/>
+                                                    <ComboBoxItem Content="8x"/>
+                                                    <ComboBoxItem Content="4x"/>
+                                                </ComboBox>
+                                                <TextBlock x:Name="LblMapSize" Text="Buffer RAM (MiB):" Foreground="#CBD5E1" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                                <TextBox x:Name="TxtMapSize" Text="1024" Style="{StaticResource ModernInput}" Width="56" Height="24" Padding="6,2"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Grid>
+                                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="LblRes" Text="Resolución / Hz:" Foreground="#CBD5E1" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <TextBox x:Name="TxtWidth"   Text="auto" Style="{StaticResource ModernInput}" Width="66" Height="26" Padding="6,3"/>
+                                        <TextBlock Text="x" Foreground="#64748B" VerticalAlignment="Center" Margin="5,0"/>
+                                        <TextBox x:Name="TxtHeight"  Text="auto" Style="{StaticResource ModernInput}" Width="66" Height="26" Padding="6,3"/>
+                                        <TextBlock Text="@" Foreground="#64748B" VerticalAlignment="Center" Margin="6,0"/>
+                                        <TextBox x:Name="TxtRefresh" Text="0" Style="{StaticResource ModernInput}" Width="52" Height="26" Padding="6,3"/>
+                                        <TextBlock Text="Hz" Foreground="#64748B" VerticalAlignment="Center" Margin="5,0,12,0"/>
+                                        <Button x:Name="BtnAutoMon" Content="Detectar monitor" Style="{StaticResource SecondaryBtn}" Height="26" Padding="10,0" FontSize="11"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.5*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Button x:Name="BtnSaveIni"  Grid.Column="0" Content="Aplicar ajustes a chimera.ini" Style="{StaticResource PrimaryBtn}" Height="36" Padding="12,0" Margin="0,0,8,0"/>
+                                <Button x:Name="BtnOpenIni"  Grid.Column="1" Content="Abrir chimera.ini" Style="{StaticResource SecondaryBtn}" Height="36" Padding="12,0" Margin="0,0,8,0"/>
+                                <Button x:Name="BtnResetIni" Grid.Column="2" Content="Restaurar de fábrica" Style="{StaticResource DangerBtn}" Height="36" Padding="12,0"/>
+                            </Grid>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- ========== TAB 3: COMANDOS (CHIMERA_INIT.TXT) ========== -->
+                    <ScrollViewer x:Name="PanelCmds" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <Border Background="#0E1A2E" BorderBrush="#1E3454" BorderThickness="1" CornerRadius="10" Padding="14,10" Margin="0,0,0,8">
+                                <StackPanel>
+                                    <TextBlock x:Name="LblSecCmdVisual" Text="VISUAL, CÁMARA Y RENDIMIENTO (CHIMERA_INIT.TXT)" Foreground="#38BDF8" FontSize="11" FontWeight="Bold" Margin="0,0,0,8"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8" VerticalAlignment="Center">
+                                        <TextBlock x:Name="LblWidescreen" Text="Widescreen Fix:" Foreground="#CBD5E1" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                        <ComboBox x:Name="CmbWidescreen" Width="175" Height="25" Foreground="#0F172A" FontWeight="SemiBold" VerticalContentAlignment="Center" Margin="0,0,14,0">
+                                            <ComboBoxItem Content="0 — Off" IsSelected="True"/>
+                                            <ComboBoxItem Content="1 — Fullscreen HUD"/>
+                                            <ComboBoxItem Content="2 — Center 4:3 HUD"/>
+                                            <ComboBoxItem Content="3 — Center 16:9 HUD"/>
+                                        </ComboBox>
+                                        <TextBlock x:Name="LblFov" Text="FoV (ej. auto, 70v):" Foreground="#CBD5E1" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                        <TextBox x:Name="TxtFov" Text="" Style="{StaticResource ModernInput}" Width="66" Height="25" Padding="6,2" Margin="0,0,14,0"/>
+                                        <TextBlock x:Name="LblThrottle" Text="Límite FPS (0=libre):" Foreground="#CBD5E1" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                        <TextBox x:Name="TxtThrottleFps" Text="0" Style="{StaticResource ModernInput}" Width="56" Height="25" Padding="6,2"/>
+                                    </StackPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <CheckBox x:Name="ChkCmdAf"          Content="Anisotrópico en objetos (chimera_af)" Margin="0,0,0,4"/>
+                                            <CheckBox x:Name="ChkCmdUncapCin"    Content="Cinemáticas >30 FPS (uncap_cinematic)" Margin="0,0,0,4"/>
+                                            <CheckBox x:Name="ChkCmdModelDet"    Content="Máximo detalle LOD (model_detail)" Margin="0,0,0,4"/>
+                                            <CheckBox x:Name="ChkCmdLockFpFov"   Content="Bloquear FoV del arma (lock_fp_model_fov)" Margin="0,0,0,4"/>
+                                            <CheckBox x:Name="ChkCmdNoZoomBlur"  Content="Quitar desenfoque de zoom (block_zoom_blur)"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="14,0,0,0">
+                                            <CheckBox x:Name="ChkCmdNoLetterbox" Content="Quitar barras negras (block_letterbox)" Margin="0,0,0,4"/>
+                                            <CheckBox x:Name="ChkCmdSplitHud"    Content="HUD pantalla dividida (split_screen_hud)" Margin="0,0,0,4"/>
+                                            <CheckBox x:Name="ChkCmdShowFps"     Content="Mostrar contador FPS (show_fps)" Margin="0,0,0,4"/>
+                                            <CheckBox x:Name="ChkCmdShowTimer"   Content="Mostrar temporizador (show_timer)" Margin="0,0,0,4"/>
+                                            <CheckBox x:Name="ChkCmdShowCoords"  Content="Mostrar coordenadas (show_coordinates)"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="#0E1A2E" BorderBrush="#1E3454" BorderThickness="1" CornerRadius="10" Padding="14,10" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock x:Name="LblSecCmdPlay" Text="JUGABILIDAD, MOLESTIAS Y STREAMING" Foreground="#38BDF8" FontSize="11" FontWeight="Bold" Margin="0,0,0,8"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <CheckBox x:Name="ChkCmdNoMouseAcc"  Content="Quitar aceleración de mouse" Margin="0,0,0,4"/>
+                                            <CheckBox x:Name="ChkCmdAimAssist"   Content="Aim Assist para mando (aim_assist)" Margin="0,0,0,4"/>
+                                            <CheckBox x:Name="ChkCmdNoAutoCenter" Content="Sin autocentrado en vehículos" Margin="0,0,0,4"/>
+                                            <CheckBox x:Name="ChkCmdAutoUncrouch" Content="Levantarse al correr (auto_uncrouch)" Margin="0,0,0,4"/>
+                                            <CheckBox x:Name="ChkCmdShrinkWeap"  Content="Encoger armas vacías (shrink_empty_weapons)" Margin="0,0,0,4"/>
+                                            <CheckBox x:Name="ChkCmdSpamJoin"    Content="Reintentar servidor lleno (spam_to_join)" Margin="0,0,0,4"/>
+                                            <CheckBox x:Name="ChkCmdDevmode"     Content="Devmode en multijugador (devmode)"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="14,0,0,0">
+                                            <CheckBox x:Name="ChkCmdAllPass"     Content="Vehículos multiequipo (allow_all_passengers)" Margin="0,0,0,4"/>
+                                            <CheckBox x:Name="ChkCmdNoLoadScr"   Content="Quitar pantalla de carga en servidores" Margin="0,0,0,4"/>
+                                            <CheckBox x:Name="ChkCmdNoHoldF1"    Content="Ocultar aviso Mantén F1" Margin="0,0,0,4"/>
+                                            <CheckBox x:Name="ChkCmdNoGtInd"     Content="Ocultar indicador de modo de juego" Margin="0,0,0,4"/>
+                                            <CheckBox x:Name="ChkCmdNoGtRules"   Content="Ocultar reglas de modo de juego" Margin="0,0,0,4"/>
+                                            <CheckBox x:Name="ChkCmdNoQuotes"    Content="Quitar comillas en botones" Margin="0,0,0,4"/>
+                                            <CheckBox x:Name="ChkCmdStreamer"    Content="Modo Streamer (ocultar IPs en HUD y chat)"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.2*"/>
+                                    <ColumnDefinition Width="1.4*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Button x:Name="BtnPresetNoBs" Grid.Column="0" Content="Preset &quot;Sin Molestias&quot;" Style="{StaticResource SecondaryBtn}" Height="36" Padding="10,0" Margin="0,0,8,0"/>
+                                <Button x:Name="BtnSaveCmds"   Grid.Column="1" Content="Guardar comandos (chimera_init.txt)" Style="{StaticResource PrimaryBtn}" Height="36" Padding="10,0" Margin="0,0,8,0"/>
+                                <Button x:Name="BtnOpenInit"   Grid.Column="2" Content="Abrir chimera_init.txt" Style="{StaticResource SecondaryBtn}" Height="36" Padding="10,0"/>
+                            </Grid>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- ========== TAB 3: DIAGNOSTICO Y HERRAMIENTAS ========== -->
+                    <StackPanel x:Name="PanelTools" Visibility="Collapsed">
+                        <Border Background="#0E1A2E" BorderBrush="#1E3454" BorderThickness="1" CornerRadius="10" Padding="15,14" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock x:Name="LblSecDiag" Text="ESCÁNER DE INTEGRIDAD Y REPARACIÓN UNSC" Foreground="#38BDF8" FontSize="11" FontWeight="Bold" Margin="0,0,0,10"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.4*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button x:Name="BtnScan"       Grid.Column="0" Content="Ejecutar escaneo y reparar errores" Style="{StaticResource PrimaryBtn}" Height="40" Padding="12,0" Margin="0,0,8,0"/>
+                                    <Button x:Name="BtnBackupIni"  Grid.Column="1" Content="Respaldar chimera.ini" Style="{StaticResource SecondaryBtn}" Height="40" Padding="12,0" Margin="0,0,8,0"/>
+                                    <Button x:Name="BtnExportDiag" Grid.Column="2" Content="Exportar reporte .txt" Style="{StaticResource SecondaryBtn}" Height="40" Padding="12,0"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#0E1A2E" BorderBrush="#1E3454" BorderThickness="1" CornerRadius="10" Padding="15,14">
+                            <StackPanel>
+                                <TextBlock x:Name="LblSecQuickDirs" Text="ACCESOS RÁPIDOS DE HALO" Foreground="#38BDF8" FontSize="11" FontWeight="Bold" Margin="0,0,0,10"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button x:Name="BtnOpenHalo" Grid.Column="0" Content="Abrir carpeta Halo" Style="{StaticResource SecondaryBtn}" Height="38" Padding="10,0" Margin="0,0,8,0"/>
+                                    <Button x:Name="BtnOpenMods" Grid.Column="1" Content="Abrir mods\" Style="{StaticResource SecondaryBtn}" Height="38" Padding="10,0" Margin="0,0,8,0"/>
+                                    <Button x:Name="BtnOpenMaps" Grid.Column="2" Content="Abrir maps\" Style="{StaticResource SecondaryBtn}" Height="36" Padding="10,0"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#0E1A2E" BorderBrush="#1E3454" BorderThickness="1" CornerRadius="10" Padding="15,12" Margin="0,12,0,0">
+                            <StackPanel>
+                                <TextBlock x:Name="LblSecAdvTools" Text="UTILIDADES CHIMERA (LAA 4GB, COMPRESOR ZSTD Y DIRECTX 9)" Foreground="#38BDF8" FontSize="11" FontWeight="Bold" Margin="0,0,0,8"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button x:Name="BtnPatchLaa"    Grid.Column="0" Content="Parchear LAA (4 GB RAM)" Style="{StaticResource PrimaryBtn}" Height="36" Padding="10,0" Margin="0,0,8,0"/>
+                                    <Button x:Name="BtnCompressMap" Grid.Column="1" Content="Comprimir mapa (.map)" Style="{StaticResource SecondaryBtn}" Height="36" Padding="10,0" Margin="0,0,8,0"/>
+                                    <Button x:Name="BtnDx9Help"     Grid.Column="2" Content="DirectX 9 (Fuentes)" Style="{StaticResource SecondaryBtn}" Height="36" Padding="10,0"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <!-- PROGRESO Y CONSOLA TACTICA -->
+                <Grid Grid.Row="3" Margin="20,0,20,8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="12"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <ProgressBar x:Name="ProgBar" Grid.Row="0" Height="6" Minimum="0" Maximum="100" Value="0"
+                                 Background="#112036" Foreground="#38BDF8" BorderThickness="0" VerticalAlignment="Top"/>
+                    <Border Grid.Row="1" Background="#050911" BorderBrush="#1A2C47" BorderThickness="1" CornerRadius="8" Padding="6">
+                        <RichTextBox x:Name="RtbLog" Background="Transparent" Foreground="#CBD5E1" BorderThickness="0"
+                                     IsReadOnly="True" VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="11">
+                            <FlowDocument PagePadding="4"/>
+                        </RichTextBox>
+                    </Border>
+                </Grid>
+
+                <!-- FOOTER: CREDITOS + GUARDAR Y SALIR / INICIAR HALO -->
+                <Border Grid.Row="4" Background="#08101E" BorderBrush="#182C47" BorderThickness="0,1,0,0" CornerRadius="0,0,15,15" Padding="20,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock x:Name="TxtCredits" Text="Chimera por SnowyMouse &amp; colaboradores  •  Interfaz creada por SanboxYT (TheSanboxx)"
+                                       Foreground="#94A3B8" FontSize="10.5" VerticalAlignment="Center"/>
+                            <Button x:Name="BtnGithub" Content="GitHub" Style="{StaticResource SecondaryBtn}" Height="24" Padding="8,0" Margin="8,0,0,0" FontSize="10"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button x:Name="BtnSaveExit"   Content="Guardar y Salir" Style="{StaticResource SecondaryBtn}" Height="36" Padding="16,0" Margin="0,0,8,0"/>
+                            <Button x:Name="BtnSaveLaunch" Content="Guardar, Salir e Iniciar Halo" Style="{StaticResource LaunchBtn}" Height="36" Padding="18,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- ==================== PANTALLA INICIAL SELECTOR DE IDIOMA ==================== -->
+            <Border x:Name="SplashOverlay" CornerRadius="15" Visibility="Visible">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0.5,1">
+                        <GradientStop Color="#FA081121" Offset="0"/>
+                        <GradientStop Color="#FA040811" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <Button x:Name="BtnSplashClose" Content="✕" Style="{StaticResource WinCtrlBtn}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,16,0"/>
+
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="700">
+                        <!-- Logo central Halo CE -->
+                        <Canvas Width="72" Height="72" HorizontalAlignment="Center" Margin="0,0,0,12">
+                            <Ellipse Width="68" Height="68" Canvas.Left="2" Canvas.Top="2" Stroke="#38BDF8" StrokeThickness="2.8"/>
+                            <Ellipse Width="48" Height="48" Canvas.Left="12" Canvas.Top="12" Stroke="#2DD4BF" StrokeThickness="1.6" StrokeDashArray="6 3"/>
+                            <Polygon Points="36,16 50,36 36,56 22,36" Fill="#38BDF8" Opacity="0.22" Stroke="#7DD3FC" StrokeThickness="1.4"/>
+                            <Ellipse Width="10" Height="10" Canvas.Left="31" Canvas.Top="31" Fill="#38BDF8"/>
+                        </Canvas>
+
+                        <TextBlock Text="H A L O" Foreground="#F8FAFC" FontSize="38" FontWeight="Bold" FontFamily="Bahnschrift SemiCondensed" HorizontalAlignment="Center">
+                            <TextBlock.Effect>
+                                <DropShadowEffect Color="#38BDF8" BlurRadius="16" ShadowDepth="0" Opacity="0.7"/>
+                            </TextBlock.Effect>
+                        </TextBlock>
+                        <TextBlock Text="COMBAT EVOLVED  •  CHIMERA DEPLOYMENT SUITE" Foreground="#38BDF8" FontSize="12.5" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,14"/>
+
+                        <TextBlock Text="Selecciona tu idioma  /  Select your language" Foreground="#E2E8F0" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,0,0,22"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Button x:Name="BtnLangEs" Grid.Column="0" Style="{StaticResource LangCardBtn}" Height="165">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <TextBlock Text="ESPAÑOL" Foreground="#38BDF8" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="La actualización de Halo que nunca llegó" Foreground="#E2E8F0" FontSize="12" FontStyle="Italic" HorizontalAlignment="Center" Margin="0,8,0,8" TextWrapping="Wrap" TextAlignment="Center"/>
+                                    <Border Background="#0D2B23" BorderBrush="#10B981" BorderThickness="1" CornerRadius="6" Padding="8,3" HorizontalAlignment="Center">
+                                        <TextBlock Text="Bahnschrift SemiCondensed • chimera_language es" Foreground="#34D399" FontSize="10.5" FontWeight="SemiBold"/>
+                                    </Border>
+                                </StackPanel>
+                            </Button>
+
+                            <Button x:Name="BtnLangEn" Grid.Column="2" Style="{StaticResource LangCardBtn}" Height="165">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <TextBlock Text="ENGLISH" Foreground="#38BDF8" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="The update to Halo PC that never was" Foreground="#E2E8F0" FontSize="12" FontStyle="Italic" HorizontalAlignment="Center" Margin="0,8,0,8" TextWrapping="Wrap" TextAlignment="Center"/>
+                                    <Border Background="#0F2740" BorderBrush="#38BDF8" BorderThickness="1" CornerRadius="6" Padding="8,3" HorizontalAlignment="Center">
+                                        <TextBlock Text="Official Interstate-Bold • chimera_language en" Foreground="#7DD3FC" FontSize="10.5" FontWeight="SemiBold"/>
+                                    </Border>
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+
+                        <TextBlock Text="Chimera: SnowyMouse &amp; Contributors  •  UI &amp; Suite: SanboxYT (TheSanboxx)" Foreground="#64748B" FontSize="11" HorizontalAlignment="Center" Margin="0,24,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
