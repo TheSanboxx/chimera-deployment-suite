@@ -9,6 +9,7 @@
 ![Version](https://img.shields.io/badge/Suite-v6.0-38BDF8?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-GPL%20v3.0-F59E0B?style=for-the-badge)
 ![Languages](https://img.shields.io/badge/Languages-Espa%C3%B1ol%20%7C%20English-6366F1?style=for-the-badge)
+[![VirusTotal](https://img.shields.io/badge/VirusTotal-0%2F66%20Clean-10B981?style=for-the-badge&logo=virustotal)](https://www.virustotal.com/gui/file/38b94101074fc2541854dd675905d223d9e003fc48f359c7efd3b1ac79d024a6)
 
 **Instalador gráfico, actualizador automático, configurador visual y suite de diagnóstico UNSC en 1 clic para [Chimera](https://github.com/SnowyMouse/chimera) en Halo: Combat Evolved.**
 
@@ -48,6 +49,7 @@ Instalar y configurar Chimera manualmente requiere editar `chimera.ini`, calibra
 3. Elige tu idioma (**Español** o **English**), pulsa **`INSTALAR / ACTUALIZAR CHIMERA`** y luego **`Guardar, Salir e Iniciar Halo`**.
 
 ### 🔒 Seguridad y transparencia
+- **Verificado en VirusTotal (0/66 detecciones — 100% limpio)**: [Ver reporte oficial en VirusTotal](https://www.virustotal.com/gui/file/38b94101074fc2541854dd675905d223d9e003fc48f359c7efd3b1ac79d024a6) (`SHA-256: 38b94101074fc2541854dd675905d223d9e003fc48f359c7efd3b1ac79d024a6`).
 - **100% código abierto compilado en GitHub Actions**: todo el código fuente C# WPF está en `src/ChimeraSuite/` y el `.exe` se compila automáticamente en los servidores de GitHub sin `cmd.exe` ni scripts temporales.
 - **Binarios intactos**: jamás modifica `strings.dll`; descarga directamente el release oficial de `SnowyMouse/chimera` comprobando su hash **SHA-256**.
 - **Reversible**: respalda tu `strings.dll` original como `strings-old.dll` y tu ejecutable como `.bak` antes de aplicar LAA.
