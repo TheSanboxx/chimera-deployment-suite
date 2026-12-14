@@ -14,7 +14,12 @@
 
 **One-click graphical installer, auto-updater, visual configurator, and UNSC diagnostics suite for [Chimera](https://github.com/SnowyMouse/chimera) on Halo: Combat Evolved.**
 
-[Español](#-español) • [English](#-english) • [Descarga / Download](#-instalación-rápida-3-pasos) • [Créditos / Credits](#-créditos--credits)
+[🌐 Web Oficial](https://thesanboxx.github.io/chimera-deployment-suite/) • [Español](#-español) • [English](#-english) • [Descarga / Download](#-instalación-rápida-3-pasos) • [FAQ](#-preguntas-frecuentes--faq) • [Créditos / Credits](#-créditos--credits)
+
+
+🌐 **Web Oficial / Official Website:** **[https://thesanboxx.github.io/chimera-deployment-suite/](https://thesanboxx.github.io/chimera-deployment-suite/)**
+⬇️ **Descarga directa v5.1 (1 clic):** [Chimera_Super_Instalador.bat](https://github.com/TheSanboxx/chimera-deployment-suite/releases/download/v5.1/Chimera_Super_Instalador.bat) | [Paquete Offline (.zip)](https://github.com/TheSanboxx/chimera-deployment-suite/releases/download/v5.1/Chimera_Suite_v5.1_HaloCE_Public.zip)
+
 
 </div>
 
@@ -64,6 +69,41 @@ Setting up Chimera manually means editing `chimera.ini`, fixing font scaling, pa
 1. Download **`Chimera_Super_Instalador.bat`** (or the Offline **`.zip`**) from **[Releases](../../releases)**.
 2. Double-click `Chimera_Super_Instalador.bat` (automatically elevates via UAC so `Program Files` installations work without errors).
 3. Pick **English** or **Español**, click **`INSTALL / UPDATE CHIMERA`**, then click **`Save, Exit & Launch Halo`**.
+
+---
+
+
+---
+
+## ❓ Preguntas Frecuentes / FAQ
+
+### 🇪🇸 Español
+
+**¿Cuál es la forma más fácil de instalar Chimera en Halo: Combat Evolved o Halo Custom Edition?**
+Descarga `Chimera_Super_Instalador.bat` (o el `.zip` offline) desde [Releases](../../releases) y ejecútalo desde cualquier carpeta. Detecta tu instalación de Halo automáticamente (PC Retail, Custom Edition o Trial), respalda `strings.dll` como `strings-old.dll`, descarga Chimera oficial verificando SHA-256 y deja las fuentes y ajustes listos en 1 clic.
+
+**¿Cómo arreglar las letras cortadas en español al instalar Chimera en Halo CE?**
+Al elegir **Español** al iniciar **Chimera Deployment Suite**, el instalador calibra automáticamente `chimera.ini` con la fuente `Bahnschrift SemiCondensed Bold (19/19/15/11)` y configura `chimera_language es` en `chimera_init.txt`, evitando que los textos en español se corten en los menús.
+
+**¿Cómo activar el parche LAA (4 GB de RAM) en Halo CE para cargar mapas en memoria?**
+En la pestaña **Diagnóstico**, pulsa **`Parchear LAA (4 GB RAM)`**. La suite crea primero una copia de seguridad `.bak` de `halo.exe` / `haloce.exe` y activa el flag `IMAGE_FILE_LARGE_ADDRESS_AWARE` de forma segura para que puedas activar `Cargar mapas en RAM` en `chimera.ini`.
+
+**¿Chimera Deployment Suite funciona con HAC2 u Open Sauce?**
+No. Como indica la documentación oficial de Chimera, HAC2 y Open Sauce modifican el juego de forma similar y generan conflictos. El escáner UNSC de la suite detecta automáticamente DLLs conflictivas (`hac.dll`, `loader.dll`, `dinput8.dll`, `opensauce.dll`) y archivos mal ubicados en `controls\`.
+
+**¿Por qué pide permisos de Administrador y es seguro?**
+Windows protege `C:\Program Files (x86)\Microsoft Games\Halo Combat Evolved` contra escritura, así que el instalador solicita elevación UAC desde el inicio para poder copiar `strings.dll` y `chimera.ini` sin fallos. Es **100% código abierto en texto plano** (puedes leer todo el `.bat` en el Bloc de notas) y descarga los binarios intactos de `SnowyMouse/chimera` validando su SHA-256.
+
+### 🇺🇸 English
+
+**What is the easiest way to install Chimera on Halo: Combat Evolved or Halo Custom Edition?**
+Download `Chimera_Super_Instalador.bat` (or the offline `.zip`) from [Releases](../../releases) and run it from any folder. It automatically locates your Halo PC, Custom Edition, or Trial install, backs up `strings.dll` to `strings-old.dll`, downloads the official Chimera release with SHA-256 verification, and configures `chimera.ini` and `chimera_init.txt` visually.
+
+**Why aren't custom fonts loading in Halo CE with Chimera?**
+Missing DirectX 9 runtime libraries (`d3dx9_43.dll`) are the #1 cause. The **Diagnostics** tab checks for DirectX 9 automatically and includes a direct button to Microsoft's official DirectX End-User Runtime installer.
+
+**How do I enable Widescreen Fix, FoV, 144Hz+, or Streamer Mode without using the console?**
+Open the **Pro Settings** tab (click **Detect monitor** to fill your resolution and refresh rate) and the **Commands** tab (set `Widescreen Fix 0–3`, `FoV`, `FPS Cap`, **Block All Bullshit** preset, or **Streamer Mode**), then click **Save, Exit & Launch Halo**.
 
 ---
 
