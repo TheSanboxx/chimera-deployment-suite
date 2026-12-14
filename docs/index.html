@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chimera Deployment Suite v5.1 — Instalador 1-Clic para Chimera en Halo: Combat Evolved &amp; Custom Edition</title>
+  <meta name="description" content="Instalador gráfico gratuito y código abierto en 1 clic para Chimera en Halo: Combat Evolved (PC Retail, Custom Edition y Trial). Auto-detección de Halo, fuentes en español calibradas, editor de chimera.ini y comandos, parche LAA 4 GB y diagnósticos UNSC.">
+  <meta name="keywords" content="Chimera Halo CE installer, instalar Chimera Halo Combat Evolved, Halo Custom Edition Chimera, chimera.ini editor, Halo CE LAA 4GB patch, Halo CE widescreen fix, Halo CE 144Hz, SnowyMouse Chimera, SanboxYT, TheSanboxx">
+  <meta name="author" content="SanboxYT (TheSanboxx)">
+  <link rel="canonical" href="https://thesanboxx.github.io/chimera-deployment-suite/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chimera Deployment Suite v5.1 — Instalador 1-Clic para Halo: Combat Evolved">
+  <meta property="og:description" content="Instala, actualiza y configura Chimera en Halo PC, Custom Edition y Trial en 1 clic. 100% gratis, bilingüe (ES/EN) y código abierto.">
+  <meta property="og:url" content="https://thesanboxx.github.io/chimera-deployment-suite/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chimera Deployment Suite v5.1 — Halo CE 1-Click Installer">
+  <meta name="twitter:description" content="Free open-source GUI installer, updater, chimera.ini &amp; commands configurator, and 4GB LAA patcher for Chimera on Halo: Combat Evolved.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Chimera Deployment Suite",
+        "alternateName": "Chimera 1-Click Installer for Halo CE",
+        "softwareVersion": "5.1",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Windows 7, Windows 10, Windows 11",
+        "inLanguage": ["es", "en"],
+        "isAccessibleForFree": true,
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "url": "https://thesanboxx.github.io/chimera-deployment-suite/",
+        "downloadUrl": "https://github.com/TheSanboxx/chimera-deployment-suite/releases/download/v5.1/Chimera_Super_Instalador.bat",
+        "codeRepository": "https://github.com/TheSanboxx/chimera-deployment-suite",
+        "author": {
+          "@type": "Person",
+          "name": "SanboxYT (TheSanboxx)",
+          "url": "https://github.com/TheSanboxx"
+        },
+        "description": "Free open-source one-click graphical installer, auto-updater, visual chimera.ini and chimera_init.txt configurator, and 4GB LAA patcher for SnowyMouse's Chimera mod on Halo: Combat Evolved (PC Retail, Custom Edition, and Trial).",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cómo instalar Chimera en Halo: Combat Evolved o Halo Custom Edition fácilmente?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Descarga Chimera_Super_Instalador.bat desde Chimera Deployment Suite (GitHub TheSanboxx/chimera-deployment-suite) y ejecútalo desde cualquier carpeta. Detecta Halo automáticamente, respalda strings.dll, descarga Chimera oficial verificando SHA-256 y calibra fuentes y ajustes en 1 clic."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the easiest way to install Chimera on Halo PC or Halo Custom Edition?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run Chimera Deployment Suite v5.1 from any folder. It auto-detects Halo PC, Custom Edition, and Trial, downloads the official SnowyMouse/chimera release with SHA-256 verification, and includes visual editors for chimera.ini, commands, and a safe 4GB LAA patcher."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo arreglar las fuentes cortadas en español en Chimera para Halo CE?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Al seleccionar Español en Chimera Deployment Suite, se aplica automáticamente Bahnschrift SemiCondensed Bold (19/19/15/11) en chimera.ini junto con chimera_language es en chimera_init.txt."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #050b16;
+      --card: #0c1729;
+      --border: #1b3252;
+      --cyan: #38bdf8;
+      --green: #10b981;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top center, #0d2240 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 24px; border-bottom: 1px solid rgba(56,189,248,0.18);
+      flex-wrap: wrap; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 1.5px; color: #fff; text-decoration: none; }
+    .ring {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 3px solid var(--cyan); box-shadow: 0 0 14px rgba(56,189,248,0.55);
+      display: grid; place-items: center;
+    }
+    .ring::after { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #7dd3fc; }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .lang-btn {
+      background: #0f213a; color: var(--cyan); border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 13px;
+    }
+    .lang-btn:hover { border-color: var(--cyan); }
+    .hero { text-align: center; padding: 52px 0 36px; }
+    .badge {
+      display: inline-block; background: rgba(16,185,129,0.14); color: #34d399;
+      border: 1px solid rgba(16,185,129,0.4); border-radius: 999px;
+      padding: 4px 14px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.6px; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: 1px; color: #fff; margin-bottom: 10px; }
+    .motto { font-size: 1.2rem; color: var(--cyan); font-style: italic; margin-bottom: 18px; }
+    .lead { max-width: 720px; margin: 0 auto 30px; color: var(--muted); font-size: 1.05rem; }
+    .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      padding: 14px 24px; border-radius: 10px; font-weight: 700; font-size: 15px; transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #38bdf8); color: #04101f; box-shadow: 0 8px 24px rgba(56,189,248,0.3); }
+    .btn-secondary { background: #0f213a; color: #e2e8f0; border: 1px solid var(--border); }
+    .btn-green { background: linear-gradient(135deg, #059669, #10b981); color: #031911; }
+    .sub-note { font-size: 13px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 36px 0; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+    }
+    .card h3 { color: var(--cyan); font-size: 1rem; margin-bottom: 8px; letter-spacing: 0.4px; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    .section-title { font-size: 1.45rem; color: #fff; margin: 40px 0 16px; border-left: 4px solid var(--cyan); padding-left: 12px; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .step-num { color: var(--green); font-weight: 800; font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 6px; }
+    details {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 18px; margin-bottom: 10px;
+    }
+    summary { cursor: pointer; font-weight: 700; color: #f8fafc; }
+    details p { margin-top: 10px; color: var(--muted); font-size: 0.94rem; }
+    footer {
+      margin-top: 52px; padding-top: 24px; border-top: 1px solid rgba(56,189,248,0.18);
+      text-align: center; color: var(--muted); font-size: 0.9rem;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+    [data-lang="en"] { display: none; }
+    body.en [data-lang="es"] { display: none; }
+    body.en [data-lang="en"] { display: block; }
+    body.en span[data-lang="en"], body.en a[data-lang="en"] { display: inline-flex; }
+    span[data-lang="es"], a[data-lang="es"] { display: inline-flex; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="https://github.com/TheSanboxx/chimera-deployment-suite">
+        <span class="ring"></span>
+        <span>HALO CE // CHIMERA SUITE</span>
+      </a>
+      <div class="nav-actions">
+        <a class="lang-btn" style="text-decoration:none" href="https://github.com/TheSanboxx/chimera-deployment-suite" target="_blank" rel="noopener">GitHub</a>
+        <button class="lang-btn" id="toggleLang" type="button">EN ⇄ ES</button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="badge">v5.1 • Windows 7/10/11 • Halo PC / Custom Edition / Trial • GPL v3.0</div>
+      <h1>CHIMERA DEPLOYMENT SUITE</h1>
+      <p class="motto" data-lang="es">«La actualización de Halo que nunca llegó» — ahora en 1 clic</p>
+      <p class="motto" data-lang="en">“The update to Halo PC that never was” — now in 1 click</p>
+      <p class="lead" data-lang="es">
+        Instalador gráfico gratuito y código abierto para <strong>Chimera</strong> en <strong>Halo: Combat Evolved</strong>.
+        Ejecútalo desde cualquier carpeta: detecta tu Halo automáticamente, calibra las fuentes en español sin cortes, configura <code>chimera.ini</code> y comandos sin consola, y aplica el parche LAA 4 GB de forma segura.
+      </p>
+      <p class="lead" data-lang="en">
+        Free, open-source graphical installer and configurator for <strong>Chimera</strong> on <strong>Halo: Combat Evolved</strong>.
+        Run it from any folder: auto-detects Halo, configures <code>chimera.ini</code> and commands visually, applies the safe 4GB LAA patch, and downloads official releases with SHA-256 verification.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/TheSanboxx/chimera-deployment-suite/releases/download/v5.1/Chimera_Super_Instalador.bat">
+          <span data-lang="es">⬇ Descargar Instalador 1-Clic (.bat • 165 KB)</span>
+          <span data-lang="en">⬇ Download 1-Click Installer (.bat • 165 KB)</span>
+        </a>
+        <a class="btn btn-green" href="https://github.com/TheSanboxx/chimera-deployment-suite/releases/download/v5.1/Chimera_Suite_v5.1_HaloCE_Public.zip">
+          <span data-lang="es">📦 Paquete Completo Offline (.zip • 3.7 MB)</span>
+          <span data-lang="en">📦 Full Offline Bundle (.zip • 3.7 MB)</span>
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/TheSanboxx/chimera-deployment-suite" target="_blank" rel="noopener">
+          <span data-lang="es">Ver código en GitHub</span>
+          <span data-lang="en">View Source on GitHub</span>
+        </a>
+      </div>
+      <p class="sub-note" data-lang="es">100% texto plano auditable • Verifica SHA-256 desde SnowyMouse/chimera • Respaldo automático strings-old.dll</p>
+      <p class="sub-note" data-lang="en">100% auditable plain-text open source • SHA-256 verified from SnowyMouse/chimera • Automatic strings-old.dll backup</p>
+    </section>
+
+    <div class="grid">
+      <div class="card">
+        <h3 data-lang="es">01 // Auto-Detección Global</h3>
+        <h3 data-lang="en">01 // Global Auto-Detection</h3>
+        <p data-lang="es">Ejecútalo desde Descargas o el Escritorio. Busca Halo PC, Custom Edition y Trial en el Registro, accesos directos y todos tus discos duros.</p>
+        <p data-lang="en">Run it from Downloads or Desktop. Scans Windows Registry, shortcuts, and all drives for Halo PC, Custom Edition, and Trial.</p>
+      </div>
+      <div class="card">
+        <h3 data-lang="es">02 // Fuentes Calibradas ES / EN</h3>
+        <h3 data-lang="en">02 // Calibrated ES / EN Fonts</h3>
+        <p data-lang="es">En Español aplica <code>Bahnschrift SemiCondensed Bold</code> sin textos cortados; en Inglés usa la fuente oficial <code>Interstate-Bold</code> de Chimera.</p>
+        <p data-lang="en">Uses official <code>Interstate-Bold</code> for English and calibrated <code>Bahnschrift SemiCondensed Bold</code> for Spanish so menus never clip.</p>
+      </div>
+      <div class="card">
+        <h3 data-lang="es">03 // Ajustes Pro + 144Hz+</h3>
+        <h3 data-lang="en">03 // Pro Settings + 144Hz+</h3>
+        <p data-lang="es">Edita <code>chimera.ini</code> visualmente: auto-detecta resolución y Hz de tu monitor, VSync, modo sin bordes, filtrado anisotrópico, RAM buffer, Lua y hotkeys.</p>
+        <p data-lang="en">Visual <code>chimera.ini</code> editor: auto-detect monitor resolution &amp; Hz, VSync, borderless fullscreen, anisotropic filtering, RAM buffer, Lua, and hotkeys.</p>
+      </div>
+      <div class="card">
+        <h3 data-lang="es">04 // Comandos sin Consola</h3>
+        <h3 data-lang="en">04 // Visual Commands Editor</h3>
+        <p data-lang="es">Configura Widescreen Fix (0–3), FoV, límite FPS, Aim Assist, Preset «Sin Molestias» (<code>block_all_bullshit</code>) y Modo Streamer en <code>chimera_init.txt</code>.</p>
+        <p data-lang="en">Configure Widescreen Fix (0–3), FoV, FPS cap, controller Aim Assist, Block All Bullshit preset, and Streamer Mode in <code>chimera_init.txt</code>.</p>
+      </div>
+      <div class="card">
+        <h3 data-lang="es">05 // Parche LAA 4 GB + Zstd</h3>
+        <h3 data-lang="en">05 // 4GB LAA Patcher + Zstd</h3>
+        <p data-lang="es">Aplica el parche LAA 4 GB con copia <code>.bak</code> automática, comprime mapas <code>.map</code> con <code>chimera-compress.exe</code> y revisa DirectX 9.</p>
+        <p data-lang="en">Safely applies the 4GB LAA flag (creates <code>.bak</code> first), compresses <code>.map</code> files with <code>chimera-compress.exe</code>, and verifies DirectX 9.</p>
+      </div>
+      <div class="card">
+        <h3 data-lang="es">06 // 81 Tooltips + Desinstalador</h3>
+        <h3 data-lang="en">06 // 81 Hover Tooltips + Clean Uninstall</h3>
+        <p data-lang="es">Pasa el mouse sobre cualquier opción para ver qué hace. Detecta conflictos con HAC2 / Open Sauce y restaura tu Halo original en 1 clic.</p>
+        <p data-lang="en">Hover over any control for detailed explanations. Detects HAC2 / Open Sauce conflicts and restores original <code>strings.dll</code> in 1 click.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title" data-lang="es">Instalación en 3 pasos</h2>
+    <h2 class="section-title" data-lang="en">3-Step Quick Start</h2>
+    <div class="steps">
+      <div class="card">
+        <div class="step-num">STEP 01</div>
+        <p data-lang="es">Descarga <strong>Chimera_Super_Instalador.bat</strong> (o el <strong>.zip Offline</strong>) arriba.</p>
+        <p data-lang="en">Download <strong>Chimera_Super_Instalador.bat</strong> (or the <strong>Offline .zip</strong>) above.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">STEP 02</div>
+        <p data-lang="es">Haz doble clic y elige <strong>Español</strong> o <strong>English</strong>. Detectará tu Halo solo.</p>
+        <p data-lang="en">Double-click and pick <strong>English</strong> or <strong>Español</strong>. Your Halo folder is detected automatically.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">STEP 03</div>
+        <p data-lang="es">Pulsa <strong>INSTALAR / ACTUALIZAR CHIMERA</strong> y luego <strong>Guardar, Salir e Iniciar Halo</strong>.</p>
+        <p data-lang="en">Click <strong>INSTALL / UPDATE CHIMERA</strong>, then <strong>Save, Exit &amp; Launch Halo</strong>.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title" data-lang="es">Preguntas Frecuentes (FAQ)</h2>
+    <h2 class="section-title" data-lang="en">Frequently Asked Questions (FAQ)</h2>
+    <details open>
+      <summary data-lang="es">¿Es seguro y código abierto?</summary>
+      <summary data-lang="en">Is it safe and open source?</summary>
+      <p data-lang="es">Sí. Es un archivo <code>.bat</code> en texto plano bajo licencia GNU GPL v3.0 que puedes leer completo en el Bloc de notas. Descarga Chimera exclusivamente desde el repositorio oficial de SnowyMouse validando el hash SHA-256.</p>
+      <p data-lang="en">Yes. It is a plain-text open-source <code>.bat</code> licensed under GNU GPL v3.0. You can inspect every line in Notepad, and it downloads Chimera strictly from SnowyMouse's official GitHub with SHA-256 hash verification.</p>
+    </details>
+    <details>
+      <summary data-lang="es">¿Funciona con Halo PC Retail, Halo Custom Edition y Halo Trial?</summary>
+      <summary data-lang="en">Does it support Halo PC Retail, Halo Custom Edition, and Halo Trial?</summary>
+      <p data-lang="es">Sí, detecta automáticamente las tres ediciones, verifica el parche 1.0.10 y hasta comprueba si tienes soporte de mapas de Custom Edition en Retail.</p>
+      <p data-lang="en">Yes, it automatically detects all three editions, checks for patch 1.0.10, and verifies Custom Edition map support on Retail.</p>
+    </details>
+
+    <footer>
+      <p>
+        <strong>Chimera</strong> by <a href="https://github.com/SnowyMouse/chimera" target="_blank" rel="noopener">SnowyMouse &amp; contributors</a> (GNU GPL v3.0) •
+        <strong>Chimera Deployment Suite</strong> UI &amp; Installer by <a href="https://github.com/TheSanboxx" target="_blank" rel="noopener">SanboxYT (TheSanboxx)</a>
+      </p>
+    </footer>
+  </div>
+  <script>
+    document.getElementById('toggleLang').addEventListener('click', function () {
+      document.body.classList.toggle('en');
+    });
+  </script>
+</body>
+</html>
