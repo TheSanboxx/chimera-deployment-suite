@@ -6,7 +6,7 @@
 
 ![Platform](https://img.shields.io/badge/Platform-Windows%207%2F10%2F11-0078D6?style=for-the-badge&logo=windows)
 ![Halo CE](https://img.shields.io/badge/Halo-PC%20%7C%20Custom%20Edition%20%7C%20Trial-10B981?style=for-the-badge)
-![Version](https://img.shields.io/badge/Suite-v5.1-38BDF8?style=for-the-badge)
+![Version](https://img.shields.io/badge/Suite-v6.0-38BDF8?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-GPL%20v3.0-F59E0B?style=for-the-badge)
 ![Languages](https://img.shields.io/badge/Languages-Espa%C3%B1ol%20%7C%20English-6366F1?style=for-the-badge)
 
@@ -18,7 +18,7 @@
 
 
 🌐 **Web Oficial / Official Website:** **[https://thesanboxx.github.io/chimera-deployment-suite/](https://thesanboxx.github.io/chimera-deployment-suite/)**
-⬇️ **Descarga directa v5.1 (1 clic):** [Chimera_Super_Instalador.bat](https://github.com/TheSanboxx/chimera-deployment-suite/releases/download/v5.1/Chimera_Super_Instalador.bat) | [Paquete Offline (.zip)](https://github.com/TheSanboxx/chimera-deployment-suite/releases/download/v5.1/Chimera_Suite_v5.1_HaloCE_Public.zip)
+⬇️ **Descarga directa v6.0 (1 clic):** [ChimeraDeploymentSuite.exe](https://github.com/TheSanboxx/chimera-deployment-suite/releases/download/v6.0/ChimeraDeploymentSuite.exe) | [Paquete Offline (.zip)](https://github.com/TheSanboxx/chimera-deployment-suite/releases/download/v6.0/Chimera_Suite_v6.0_HaloCE_Public.zip)
 
 
 </div>
@@ -43,12 +43,12 @@ Instalar y configurar Chimera manualmente requiere editar `chimera.ini`, calibra
 | **81 Tooltips integrados** | Pasa el mouse sobre cualquier botón, casilla o insignia para leer qué hace exactamente, tanto en Español como en Inglés. |
 
 ### 🚀 Instalación rápida (3 pasos)
-1. Descarga **`Chimera_Super_Instalador.bat`** (o el paquete **`.zip` Offline**) desde la sección **[Releases](../../releases)**.
-2. Haz doble clic en `Chimera_Super_Instalador.bat` (solicitará permisos de Administrador automáticamente para poder instalar en `Program Files`).
+1. Descarga **`ChimeraDeploymentSuite.exe`** (o el paquete **`.zip` Offline**) desde la sección **[Releases](../../releases)**.
+2. Haz doble clic en `ChimeraDeploymentSuite.exe` (solicitará permisos de Administrador automáticamente para poder instalar en `Program Files`).
 3. Elige tu idioma (**Español** o **English**), pulsa **`INSTALAR / ACTUALIZAR CHIMERA`** y luego **`Guardar, Salir e Iniciar Halo`**.
 
 ### 🔒 Seguridad y transparencia
-- **100% código abierto legible en texto plano**: puedes abrir `Chimera_Super_Instalador.bat` con el Bloc de notas e inspeccionar cada línea antes de ejecutarlo.
+- **100% código abierto compilado en GitHub Actions**: todo el código fuente C# WPF está en `src/ChimeraSuite/` y el `.exe` se compila automáticamente en los servidores de GitHub sin `cmd.exe` ni scripts temporales.
 - **Binarios intactos**: jamás modifica `strings.dll`; descarga directamente el release oficial de `SnowyMouse/chimera` comprobando su hash **SHA-256**.
 - **Reversible**: respalda tu `strings.dll` original como `strings-old.dll` y tu ejecutable como `.bak` antes de aplicar LAA.
 
@@ -66,8 +66,8 @@ Setting up Chimera manually means editing `chimera.ini`, fixing font scaling, pa
 - **Bilingual UI & 81 Hover Tooltips**: Full **English** and **Español** interface with detailed hover explanations on every option.
 
 ### 🚀 Quick Start
-1. Download **`Chimera_Super_Instalador.bat`** (or the Offline **`.zip`**) from **[Releases](../../releases)**.
-2. Double-click `Chimera_Super_Instalador.bat` (automatically elevates via UAC so `Program Files` installations work without errors).
+1. Download **`ChimeraDeploymentSuite.exe`** (or the Offline **`.zip`**) from **[Releases](../../releases)**.
+2. Double-click `ChimeraDeploymentSuite.exe` (automatically elevates via UAC so `Program Files` installations work without errors).
 3. Pick **English** or **Español**, click **`INSTALL / UPDATE CHIMERA`**, then click **`Save, Exit & Launch Halo`**.
 
 ---
@@ -80,7 +80,7 @@ Setting up Chimera manually means editing `chimera.ini`, fixing font scaling, pa
 ### 🇪🇸 Español
 
 **¿Cuál es la forma más fácil de instalar Chimera en Halo: Combat Evolved o Halo Custom Edition?**
-Descarga `Chimera_Super_Instalador.bat` (o el `.zip` offline) desde [Releases](../../releases) y ejecútalo desde cualquier carpeta. Detecta tu instalación de Halo automáticamente (PC Retail, Custom Edition o Trial), respalda `strings.dll` como `strings-old.dll`, descarga Chimera oficial verificando SHA-256 y deja las fuentes y ajustes listos en 1 clic.
+Descarga `ChimeraDeploymentSuite.exe` (o el `.zip` offline) desde [Releases](../../releases) y ejecútalo desde cualquier carpeta. Detecta tu instalación de Halo automáticamente (PC Retail, Custom Edition o Trial), respalda `strings.dll` como `strings-old.dll`, descarga Chimera oficial verificando SHA-256 y deja las fuentes y ajustes listos en 1 clic.
 
 **¿Cómo arreglar las letras cortadas en español al instalar Chimera en Halo CE?**
 Al elegir **Español** al iniciar **Chimera Deployment Suite**, el instalador calibra automáticamente `chimera.ini` con la fuente `Bahnschrift SemiCondensed Bold (19/19/15/11)` y configura `chimera_language es` en `chimera_init.txt`, evitando que los textos en español se corten en los menús.
@@ -92,12 +92,12 @@ En la pestaña **Diagnóstico**, pulsa **`Parchear LAA (4 GB RAM)`**. La suite c
 No. Como indica la documentación oficial de Chimera, HAC2 y Open Sauce modifican el juego de forma similar y generan conflictos. El escáner UNSC de la suite detecta automáticamente DLLs conflictivas (`hac.dll`, `loader.dll`, `dinput8.dll`, `opensauce.dll`) y archivos mal ubicados en `controls\`.
 
 **¿Por qué pide permisos de Administrador y es seguro?**
-Windows protege `C:\Program Files (x86)\Microsoft Games\Halo Combat Evolved` contra escritura, así que el instalador solicita elevación UAC desde el inicio para poder copiar `strings.dll` y `chimera.ini` sin fallos. Es **100% código abierto en texto plano** (puedes leer todo el `.bat` en el Bloc de notas) y descarga los binarios intactos de `SnowyMouse/chimera` validando su SHA-256.
+Windows protege `C:\Program Files (x86)\Microsoft Games\Halo Combat Evolved` contra escritura, así que el instalador solicita elevación UAC desde el inicio para poder copiar `strings.dll` y `chimera.ini` sin fallos. Es **100% código abierto en C# WPF** (`src/ChimeraSuite/`) compilado abiertamente por GitHub Actions y descarga los binarios intactos de `SnowyMouse/chimera` validando su SHA-256.
 
 ### 🇺🇸 English
 
 **What is the easiest way to install Chimera on Halo: Combat Evolved or Halo Custom Edition?**
-Download `Chimera_Super_Instalador.bat` (or the offline `.zip`) from [Releases](../../releases) and run it from any folder. It automatically locates your Halo PC, Custom Edition, or Trial install, backs up `strings.dll` to `strings-old.dll`, downloads the official Chimera release with SHA-256 verification, and configures `chimera.ini` and `chimera_init.txt` visually.
+Download `ChimeraDeploymentSuite.exe` (or the offline `.zip`) from [Releases](../../releases) and run it from any folder. It automatically locates your Halo PC, Custom Edition, or Trial install, backs up `strings.dll` to `strings-old.dll`, downloads the official Chimera release with SHA-256 verification, and configures `chimera.ini` and `chimera_init.txt` visually.
 
 **Why aren't custom fonts loading in Halo CE with Chimera?**
 Missing DirectX 9 runtime libraries (`d3dx9_43.dll`) are the #1 cause. The **Diagnostics** tab checks for DirectX 9 automatically and includes a direct button to Microsoft's official DirectX End-User Runtime installer.
