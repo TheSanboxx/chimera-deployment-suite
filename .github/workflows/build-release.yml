@@ -1,0 +1,69 @@
+name: Build & Release Native EXE (v6.0)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build ChimeraDeploymentSuite.exe (net48 WPF)
+        run: |
+          dotnet build src/ChimeraSuite/ChimeraDeploymentSuite.csproj -c Release -o dist/bin
+
+      - name: Verify built executable
+        shell: pwsh
+        run: |
+          Get-ChildItem dist/bin
+          if (-not (Test-Path "dist/bin/ChimeraDeploymentSuite.exe")) { throw "EXE missing!" }
+
+      - name: Package Offline ZIP with official Chimera release
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path "dist/offline/chimera_files" -Force | Out-Null
+          Copy-Item "dist/bin/ChimeraDeploymentSuite.exe" "dist/offline/ChimeraDeploymentSuite.exe" -Force
+          $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/SnowyMouse/chimera/releases/latest" -Headers @{ "User-Agent" = "ChimeraDeploymentSuite-Build" }
+          $asset = $rel.assets | Where-Object { $_.name -match '\.7z$' -and $_.name -notmatch 'windowsxp' } | Select-Object -First 1
+          Invoke-WebRequest -Uri $asset.browser_download_url -OutFile "dist/chimera.7z"
+          7z x "dist/chimera.7z" "-odist/offline/chimera_files" -y | Out-Null
+          Set-Content -Path "dist/offline/chimera_files/VERSION.txt" -Value $rel.tag_name -Encoding UTF8
+          Compress-Archive -Path "dist/offline/*" -DestinationPath "dist/Chimera_Suite_v6.0_Offline.zip" -Force
+          Copy-Item "dist/bin/ChimeraDeploymentSuite.exe" "dist/ChimeraDeploymentSuite.exe" -Force
+
+      - name: Publish GitHub Release v6.0
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v6.0
+          name: "Chimera Deployment Suite v6.0 — Native Windows EXE (Halo CE)"
+          body: |
+            ### 🇪🇸 Novedades de Chimera Deployment Suite v6.0 (Ejecutable Nativo `.exe`)
+            - **100% aplicación nativa de Windows (C# WPF `.NET 4.8`)**: eliminamos por completo `cmd.exe`, PowerShell y scripts en `%TEMP%` para evitar bloqueos heurísticos Anti-Exploit (Malwarebytes, etc.).
+            - **Sin dependencias externas**: corre al instante en Windows 10/11 con manifiesto UAC nativo (`requireAdministrator`).
+            - **Compilación reproducible y abierta**: compilado directamente desde el código fuente de este repositorio mediante GitHub Actions.
+            - Incluye auto-detección global de Halo (PC / Custom Edition / Trial), fuentes calibradas ES/EN, editor visual de `chimera.ini` y `chimera_init.txt`, parcheador LAA 4 GB (con `.bak`), compresor Zstd `.map`, escáner de conflictos y 81 tooltips bilingües.
+
+            ### 🇺🇸 What's new in Chimera Deployment Suite v6.0 (Native Windows `.exe`)
+            - **100% native Windows C# WPF app (`.NET 4.8`)**: completely removes `cmd.exe`, PowerShell, and `%TEMP%` scripts to eliminate Anti-Exploit false blocks.
+            - **Zero external dependencies**: runs out of the box on Windows 10/11 with native UAC manifest, compiled transparently via GitHub Actions.
+
+            ---
+            **¿Cuál descargar? / Which file should I download?**
+            - **`ChimeraDeploymentSuite.exe`** *(Recomendado / Recommended)*: ejecutable nativo ligero, descarga Chimera oficial desde GitHub verificando SHA-256.
+            - **`Chimera_Suite_v6.0_Offline.zip`** *(Offline)*: incluye `ChimeraDeploymentSuite.exe` + el paquete oficial de Chimera listo para instalar sin internet.
+          files: |
+            dist/ChimeraDeploymentSuite.exe
+            dist/Chimera_Suite_v6.0_Offline.zip
